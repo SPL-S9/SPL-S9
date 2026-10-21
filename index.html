@@ -84,7 +84,8 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 0.95; m
 .org img { width: 84px; height: 84px; }
 .org small { display: block; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--plate-muted); font-weight: 600; }
 .org strong { font-family: var(--display); font-size: 1.45rem; font-weight: 500; line-height: 1; }
-.hero h1 { font-size: clamp(4rem, 12vw, 7.5rem); font-weight: 700; text-transform: uppercase; color: var(--plate-accent); line-height: 0.85; padding-top: 6px; }
+.logo-col { display: grid; gap: 10px; justify-items: center; min-width: 0; }
+.hero h1 { font-family: var(--body); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--plate-accent); line-height: 1.2; white-space: nowrap; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .hero-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
 .chip { display: inline-flex; align-items: center; gap: 6px; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; }
@@ -202,10 +203,12 @@ footer .wrap { align-items: center;  padding-block: 24px 32px; color: var(--mute
 <header class="hero">
   <div class="plate">
     <div class="wrap plate-in">
-      <img class="spl-logo" src="assets/spl-logo.png" width="900" height="857" alt="Samarthya Premier League logo">
+      <div class="logo-col">
+        <img class="spl-logo" src="assets/spl-logo.png" width="900" height="857" alt="Samarthya Premier League logo">
+        <h1><span class="sr">Samarthya Premier League </span>Season 9</h1>
+      </div>
       <div class="plate-side">
         <div class="org"><small>Organised by</small><img src="assets/samarthya-seal.png" width="84" height="84" alt="Samarthya Pratishthan logo"></div>
-        <h1><span class="sr">Samarthya Premier League </span>Season 9</h1>
         <div class="hero-top">
           <span class="chip ball">Tennis Ball Cricket</span>
           <span class="chip ghost">10 overs a side</span>
