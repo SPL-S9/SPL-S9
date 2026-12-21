@@ -7,7 +7,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Samarthya Premier League">
 <meta property="og:title" content="Samarthya Premier League · Season 9">
-<meta property="og:description" content="5–7 Feb 2027 · MGM Cricket Stadium, Ch. Sambhajinagar. Fixtures, points table & live results.">
+<meta property="og:description" content="5–7 Feb 2027 · MGM Cricket Stadium, Ch. Sambhajinagar. 12 profession teams · Fixtures, points table & live results.">
 <meta property="og:url" content="https://spl-s9.github.io/SPL-S9/">
 <meta property="og:image" content="https://spl-s9.github.io/SPL-S9/assets/og-card.png">
 <meta property="og:image:secure_url" content="https://spl-s9.github.io/SPL-S9/assets/og-card.png">
@@ -163,7 +163,13 @@ main { display: grid; gap: 56px; padding-block: 48px 64px; }
 .team { display: grid; grid-template-columns: 42px 1fr; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); }
 .crest { width: 42px; height: 42px; border-radius: 10px; display: grid; place-items: center; font-family: var(--display); font-size: 1.3rem; font-weight: 600; color: #fff; padding-top: 3px; }
 .team b { font-family: var(--display); font-size: 1.4rem; font-weight: 500; line-height: 1; display: block; }
-.team span { font-size: 0.82rem; color: var(--muted); }
+.team span { font-size: 0.85rem; color: var(--accent); font-weight: 600; }
+.squad { margin-top: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px; display: grid; gap: 12px; }
+.squad h3 { font-size: 1.9rem; }
+.squad-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.sq { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 14px; padding: 12px 14px; background: var(--bg); border-radius: 10px; }
+.sq b { font-family: var(--display); font-size: 3rem; line-height: 0.8; color: var(--accent); padding-top: 6px; }
+.sq-note { margin: 0; color: var(--muted); }
 
 /* Points table */
 .tables { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
@@ -212,7 +218,7 @@ footer .wrap { align-items: center;  padding-block: 24px 32px; color: var(--mute
         <div class="hero-top">
           <span class="chip ball">Tennis Ball Cricket</span>
           <span class="chip ghost">10 overs a side</span>
-          <span class="chip ghost">8 teams · 15 matches</span>
+          <span class="chip ghost">12 teams · 15 matches</span>
         </div>
       </div>
     </div>
@@ -249,11 +255,19 @@ footer .wrap { align-items: center;  padding-block: 24px 32px; color: var(--mute
 
   <section id="teams">
     <div class="sec-head">
-      <span class="eyebrow">The forts</span>
+      <span class="eyebrow">12 professions · 12 forts</span>
       <h2>Teams &amp; Groups</h2>
-      <p>Each team plays the other three in its group once. The top two from each group go through to the semi-finals.</p>
+      <p>Each team represents one profession. Every team plays two league matches, one on each of the first two days, against different teams from its group. The top two from each group go through to the semi-finals.</p>
     </div>
     <div class="groups" id="groups"></div>
+    <div class="squad">
+      <h3>Squad of 15 per team</h3>
+      <div class="squad-grid">
+        <div class="sq"><b>5</b><span>Retained from the team's own profession</span></div>
+        <div class="sq"><b>10</b><span>Bought at the player auction</span></div>
+      </div>
+      <p class="sq-note">The 5 retained players must include 1 player over 45, 1 player under 35 and 3 players aged 35 to 45.</p>
+    </div>
   </section>
 
   <section id="standings">
@@ -283,57 +297,61 @@ footer .wrap { align-items: center;  padding-block: 24px 32px; color: var(--mute
 
 <script>
 /* ============ TOURNAMENT DATA — edit here ============ */
-const LAST_UPDATED = "21 Oct 2026";
+const LAST_UPDATED = "21 Dec 2026";
 
 const NOTICES = [
   { date: "21 Oct 2026", text: "Season 9 dates confirmed: 5, 6 and 7 February 2027 at MGM Cricket Stadium, Ch. Sambhajinagar. Full fixture list below." }
 ];
 
 const TEAMS = {
-  KK: { name: "Kondhana Knockers",  fort: "Kondhana (Sinhagad)", color: "#b8541a", group: "A" },
-  TT: { name: "Torna Titans",       fort: "Torna",               color: "#2f5d8a", group: "A" },
-  SS: { name: "Shivneri Strikers",  fort: "Shivneri",            color: "#7a3b8f", group: "A" },
-  LL: { name: "Lohagad Lions",      fort: "Lohagad",             color: "#8c6a12", group: "A" },
-  PP: { name: "Pratapgadh Pirates", fort: "Pratapgad",           color: "#a8262b", group: "B" },
-  RR: { name: "Raigad Royals",      fort: "Raigad",              color: "#1f6b52", group: "B" },
-  PN: { name: "Panhala Panthers",   fort: "Panhala",             color: "#3d3f46", group: "B" },
-  SD: { name: "Sindhudurg Sharks",  fort: "Sindhudurg",          color: "#156f8c", group: "B" }
+  KK: { name: "Kondhana Knockers",  cat: "Lawyers",               color: "#b8541a", group: "A" },
+  TT: { name: "Torna Titans",       cat: "Doctors & Pharma",      color: "#2f5d8a", group: "A" },
+  SS: { name: "Shivneri Strikers",  cat: "GST",                   color: "#7a3b8f", group: "A" },
+  LL: { name: "Lohagad Lions",      cat: "Govt. Employees",       color: "#8c6a12", group: "A" },
+  RG: { name: "Rajgad Rangers",     cat: "Builders",              color: "#4a6b1f", group: "A" },
+  PU: { name: "Purandar Pioneers",  cat: "Industries",            color: "#5a4a8a", group: "A" },
+  PP: { name: "Pratapgadh Pirates", cat: "Yuva Maratha",          color: "#a8262b", group: "B" },
+  RR: { name: "Raigad Royals",      cat: "CA's",                  color: "#1f6b52", group: "B" },
+  PN: { name: "Panhala Panthers",   cat: "Education",             color: "#3d3f46", group: "B" },
+  SD: { name: "Sindhudurg Sharks",  cat: "Hotels & Restaurants",  color: "#156f8c", group: "B" },
+  VJ: { name: "Vijaydurg Vikings",  cat: "Govt. Contractors",     color: "#8a4a1f", group: "B" },
+  VS: { name: "Vishalgad Warriors", cat: "Media",                 color: "#7a2a5a", group: "B" }
 };
 const GROUPS = { A: "Group A", B: "Group B" };
 
 /* result: { winner: "KK" | "tie" | "nr", text: "KK won by 12 runs",
              score: { KK: [runs, wickets, balls], TT: [runs, wickets, balls] } } */
 const DAYS = [
-  { key: "d1", label: "Day 1", date: "Fri, 5 Feb", iso: "2027-02-05", note: "Opening ceremony after Match 2. Lunch break 12:50 – 1:30 PM.",
+  { key: "d1", label: "Day 1", date: "Fri, 5 Feb", iso: "2027-02-05", note: "Opening ceremony after Match 3. Lunch break 12:50 – 1:30 PM.",
     items: [
       { n: 1,  t: "07:00", e: "08:20", a: "KK", b: "TT" },
       { n: 2,  t: "08:20", e: "09:40", a: "PP", b: "RR" },
-      { t: "09:40", e: "10:10", event: "Opening Ceremony" },
-      { n: 3,  t: "10:10", e: "11:30", a: "SS", b: "LL" },
+      { n: 3,  t: "09:40", e: "11:00", a: "SS", b: "LL" },
+      { t: "11:00", e: "11:30", event: "Opening Ceremony" },
       { n: 4,  t: "11:30", e: "12:50", a: "PN", b: "SD" },
       { t: "12:50", e: "13:30", event: "Lunch Break" },
-      { n: 5,  t: "13:30", e: "14:50", a: "KK", b: "SS" },
-      { n: 6,  t: "14:50", e: "16:10", a: "PP", b: "PN" },
-      { t: "16:10", e: "17:00", event: "Day 1 wrap-up · Buffer for delays" }
+      { n: 5,  t: "13:30", e: "14:50", a: "RG", b: "PU" },
+      { n: 6,  t: "14:50", e: "16:10", a: "VJ", b: "VS" },
+      { t: "16:10", e: "17:00", event: "Buffer for delays" }
     ]},
   { key: "d2", label: "Day 2", date: "Sat, 6 Feb", iso: "2027-02-06", note: "League stage concludes. Semi-final line-up announced after Match 12.",
     items: [
-      { n: 7,  t: "07:00", e: "08:20", a: "TT", b: "LL" },
-      { n: 8,  t: "08:20", e: "09:40", a: "RR", b: "SD" },
-      { n: 9,  t: "09:40", e: "11:00", a: "KK", b: "LL" },
-      { n: 10, t: "11:00", e: "12:20", a: "PP", b: "SD" },
+      { n: 7,  t: "07:00", e: "08:20", a: "TT", b: "SS" },
+      { n: 8,  t: "08:20", e: "09:40", a: "RR", b: "PN" },
+      { n: 9,  t: "09:40", e: "11:00", a: "LL", b: "RG" },
+      { n: 10, t: "11:00", e: "12:20", a: "SD", b: "VJ" },
       { t: "12:20", e: "13:00", event: "Lunch Break" },
-      { n: 11, t: "13:00", e: "14:20", a: "TT", b: "SS" },
-      { n: 12, t: "14:20", e: "15:40", a: "RR", b: "PN" },
-      { t: "15:40", e: "17:00", event: "Buffer for delays · Semi-final draw" }
+      { n: 11, t: "13:00", e: "14:20", a: "PU", b: "KK" },
+      { n: 12, t: "14:20", e: "15:40", a: "VS", b: "PP" },
+      { t: "15:40", e: "17:00", event: "Buffer · Semi-final line-up announced" }
     ]},
   { key: "d3", label: "Day 3", date: "Sun, 7 Feb", iso: "2027-02-07", note: "Knockouts. No third-place match.",
     items: [
-      { n: 13, t: "07:30", e: "09:00", ko: "Semi-Final 1", a: "A1", b: "B2" },
-      { n: 14, t: "09:30", e: "11:00", ko: "Semi-Final 2", a: "B1", b: "A2" },
-      { t: "11:00", e: "13:00", event: "Break · Lunch" },
-      { n: 15, t: "13:00", e: "14:45", ko: "Final", a: "W13", b: "W14" },
-      { t: "15:00", e: "17:00", event: "Prize Distribution & Closing Ceremony" }
+      { n: 13, t: "09:00", e: "10:20", ko: "Semi-Final 1", a: "A1", b: "B2" },
+      { n: 14, t: "11:00", e: "12:20", ko: "Semi-Final 2", a: "B1", b: "A2" },
+      { t: "12:20", e: "15:30", event: "Lunch & rest for finalists" },
+      { n: 15, t: "15:30", e: "17:15", ko: "Final", a: "W13", b: "W14" },
+      { t: "17:15", e: "18:00", event: "Closing Ceremony & Prize Distribution" }
     ]}
 ];
 
@@ -426,7 +444,7 @@ function renderDay(idx) {
       if (r.score) extra += `<div class="score">${Object.entries(r.score).map(([k, s]) => `${TEAMS[k].name.split(" ")[0]} ${s[0]}/${s[1]} (${Math.floor(s[2] / 6)}.${s[2] % 6})`).join(" · ")}</div>`;
     }
     return `<div class="row ${it.ko ? "ko" : ""} ${live ? "live" : ""}">${time}
-      <div class="match"><div class="mlabel">Match ${it.n}${it.ko ? " · " + it.ko : ""}</div>
+      <div class="match"><div class="mlabel">Match ${it.n}${it.ko ? " · " + it.ko : " · " + TEAMS[it.a].cat + " vs " + TEAMS[it.b].cat}</div>
       <div class="vs">${teamHTML(it.a, st, r && r.winner)}<i>vs</i>${teamHTML(it.b, st, r && r.winner)}</div>${extra}</div>
       ${status(d.iso, it, now)}</div>`;
   }).join("");
@@ -443,7 +461,7 @@ function renderAll() {
   document.getElementById("groups").innerHTML = Object.entries(GROUPS).map(([g, label]) =>
     `<div class="group"><h3>${label}</h3><div class="sub">Top two qualify for the semi-finals</div>
      ${Object.entries(TEAMS).filter(([, t]) => t.group === g).map(([k, t]) =>
-       `<div class="team"><div class="crest" style="background:${t.color}">${k}</div><div><b>${t.name}</b></div></div>`).join("")}
+       `<div class="team"><div class="crest" style="background:${t.color}">${k}</div><div><b>${t.name}</b><span>${t.cat}</span></div></div>`).join("")}
     </div>`).join("");
 
   const st = standings();
@@ -478,7 +496,7 @@ function tick() {
     document.getElementById("cd-m").textContent = String(m).padStart(2, "0");
     label.textContent = "First ball in";
   } else {
-    const end = at("2027-02-07", "17:00");
+    const end = at("2027-02-07", "18:00");
     document.getElementById("countdown").innerHTML = `<div class="cd-label">${now < end ? "Tournament in progress" : "Season 9 complete"}</div><div class="cd-unit"><b>${now < end ? "Live now" : "Thank you"}</b><span>${now < end ? "See today's fixtures below" : "See you in Season 10"}</span></div>`;
     return false;
   }
